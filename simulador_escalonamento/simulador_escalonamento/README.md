@@ -126,9 +126,10 @@ python3 main.py
 
 O projeto disponibiliza cenários de exemplo na pasta `cenarios/`, permitindo testar diferentes comportamentos dos processos.
 
-|      Cenário         |                        Descrição                               |
-| `cenarioIO.json`     | Simulação de processos com operações de entrada e saída (E/S). |
-| `cenarioOciosa.json` | Simulação com períodos de ociosidade da CPU.                   |
+| Cenário | Descrição |
+|---|---|
+| `cenarioIO.json` | Simulação de processos com operações de entrada e saída (E/S). |
+| `cenarioOciosa.json` | Simulação com períodos de ociosidade da CPU. |
 
 ### Teste sugerido
 
