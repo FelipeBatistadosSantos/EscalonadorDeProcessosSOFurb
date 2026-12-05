@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulador de Escalonamento de Processos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topo">
+  <div class="topo__identidade">
+    <div>
+      <h1>Simulador de Escalonamento de Processos</h1>
+    </div>
+  </div>
+  <div class="topo__contador">
+    <span class="topo__contador-numero" id="contador-processos">0</span>
+    <span class="topo__contador-legenda">processos na fila</span>
+  </div>
+</header>
+
+<main class="layout">
+
+  <section class="coluna coluna--controle">
+
+    <div class="painel">
+      <div class="painel__cabecalho">
+        <h2>Processos</h2>
+        <button class="botao botao--fantasma botao--pequeno" id="btn-limpar" type="button">Limpar tudo</button>
+      </div>
+
+      <div class="tabela-scroll">
+        <table class="tabela" id="tabela-processos">
+          <thead>
+            <tr>
+              <th>PID</th><th>Nome</th><th>Cheg.</th><th>Dur.</th><th>Prior.</th><th>E/S</th><th></th>
+            </tr>
+          </thead>
+          <tbody id="corpo-tabela-processos">
+            <tr class="tabela__vazio"><td colspan="7">Nenhum processo cadastrado ainda.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <form class="formulario-processo" id="form-processo">
+        <div class="campo">
+          <label for="campo-nome">Nome</label>
+          <input type="text" id="campo-nome" placeholder="Auto">
+        </div>
+        <div class="campo campo--estreito">
+          <label for="campo-chegada">Chegada</label>
+          <input type="number" id="campo-chegada" min="0" value="0" required>
+        </div>
+        <div class="campo campo--estreito">
+          <label for="campo-duracao">Duração</label>
+          <input type="number" id="campo-duracao" min="1" value="4" required>
+        </div>
+        <div class="campo campo--estreito">
+          <label for="campo-prioridade">Prior.</label>
+          <input type="number" id="campo-prioridade" min="0" value="0">
+        </div>
+        <div class="campo campo--io">
+          <label for="campo-io" title="após:duração — ex: 2:3 = após 2 unidades de CPU, fica 3 unidades em E/S. Várias: 2:3, 5:1">E/S</label>
+          <input type="text" id="campo-io" placeholder="ex: 2:3">
+        </div>
+        <button class="botao botao--primario" type="submit">Adicionar</button>
+      </form>
+
+      <div class="acoes-secundarias">
+        <button class="botao botao--fantasma" id="btn-aleatorios" type="button">Gerar processos aleatórios</button>
+         <button class="botao botao--fantasma" id="btn-salvar-cenario" type="button">Salvar cenário</button>
+        <label class="botao botao--fantasma botao--arquivo">
+          Carregar cenário
+          <input type="file" id="input-carregar-cenario" accept="application/json" hidden>
+        </label>
+      </div>
+    </div>
+
+    <div class="painel">
+      <div class="painel__cabecalho">
+        <h2>Algoritmo</h2>
+      </div>
+
+      <div class="campo">
+        <label for="select-algoritmo">Política de escalonamento</label>
+        <select id="select-algoritmo">
+          <option value="FCFS">FCFS (First Come, First Served)</option>
+          <option value="SJF">SJF (Shortest Job First)</option>
+          <option value="PRIO_NP">Prioridade (não-preemptiva)</option>
+          <option value="PRIO_P">Prioridade (preemptiva)</option>
+          <option value="RR">Round Robin</option>
+          <option value="MLFQ">MLFQ (Fila Multinível com Realimentação)</option>
+        </select>
+      </div>
+
+      <div class="parametros" id="parametros-rr" hidden>
+        <div class="campo campo--estreito">
+          <label for="campo-quantum">Quantum</label>
+          <input type="number" id="campo-quantum" min="1" value="2">
+        </div>
+      </div>
+
+      <div class="parametros parametros--grade" id="parametros-mlfq" hidden>
+        <div class="campo campo--estreito">
+          <label for="campo-mlfq-q0">Quantum nível 0</label>
+          <input type="number" id="campo-mlfq-q0" min="1" value="4">
+        </div>
+        <div class="campo campo--estreito">
+          <label for="campo-mlfq-q1">Quantum nível 1</label>
+          <input type="number" id="campo-mlfq-q1" min="1" value="8">
+        </div>
+        <div class="campo campo--estreito">
+          <label for="campo-mlfq-q2">Quantum nível 2</label>
+          <input type="number" id="campo-mlfq-q2" min="1" value="16">
+        </div>
+        <div class="campo campo--estreito">
+          <label for="campo-mlfq-aging">Aging (0 = off)</label>
+          <input type="number" id="campo-mlfq-aging" min="0" value="15">
+        </div>
+      </div>
+
+      <p class="ajuda-prioridade">Observação: quanto <strong>menor</strong> o número de prioridade, mais prioritário é o processo.</p>
+      <p class="ajuda-prioridade">E/S no formato <strong>após:duração</strong>. Ex.: <code>2:3</code> = depois de usar 2 unidades de CPU, o processo fica 3 unidades bloqueado em E/S. Várias E/S: <code>2:3, 5:1</code>.</p>
+
+      <div class="acoes-principais">
+        <button class="botao botao--primario botao--grande" id="btn-executar" type="button">Executar</button>
+        <button class="botao botao--secundario botao--grande" id="btn-comparar" type="button">Comparar todos</button>
+      </div>
+    </div>
+
+  </section>
+
+  <section class="coluna coluna--resultado">
+
+    <div class="painel" id="painel-vazio">
+      <div class="estado-vazio">
+        <div class="estado-vazio__icone">▚</div>
+        <p>Cadastre processos à esquerda e clique em <strong>Executar</strong> para ver a linha do tempo aqui.</p>
+      </div>
+    </div>
+
+    <div class="painel" id="painel-resultado" hidden>
+      <div class="painel__cabecalho">
+        <h2 id="titulo-resultado">Resultado</h2>
+      </div>
+
+      <div class="gantt-wrap">
+        <div class="gantt" id="gantt"></div>
+        <div class="gantt-regua" id="gantt-regua"></div>
+        <div class="gantt-io" id="gantt-io" hidden></div>
+      </div>
+
+      <div class="grade-metricas" id="grade-metricas"></div>
+
+      <div class="tabela-scroll">
+        <table class="tabela tabela--resultado" id="tabela-resultado">
+          <thead>
+            <tr>
+              <th>PID</th><th>Nome</th><th>Cheg.</th><th>Dur.</th><th>Início</th>
+              <th>Término</th><th>E/S</th><th>Espera</th><th>Retorno</th><th>Resposta</th>
+            </tr>
+          </thead>
+          <tbody id="corpo-tabela-resultado"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="painel" id="painel-comparacao" hidden>
+      <div class="painel__cabecalho">
+        <h2>Comparação entre algoritmos</h2>
+      </div>
+      <div id="comparacao-barras" class="comparacao-barras"></div>
+      <div class="tabela-scroll">
+        <table class="tabela" id="tabela-comparacao">
+          <thead>
+            <tr>
+              <th>Algoritmo</th><th>Espera méd.</th><th>Retorno méd.</th>
+              <th>Resposta méd.</th><th>Uso CPU</th>
+            </tr>
+          </thead>
+          <tbody id="corpo-tabela-comparacao"></tbody>
+        </table>
+      </div>
+    </div>
+
+  </section>
+
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

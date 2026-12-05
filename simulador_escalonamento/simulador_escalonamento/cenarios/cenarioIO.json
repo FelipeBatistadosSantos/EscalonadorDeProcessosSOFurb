@@ -1,0 +1,30 @@
+[
+  {
+    "nome": "Editor",
+    "chegada": 0,
+    "duracao": 6,
+    "prioridade": 1,
+    "io": "1:2, 3:2, 5:2"
+  },
+  {
+    "nome": "Compilador",
+    "chegada": 0,
+    "duracao": 10,
+    "prioridade": 3,
+    "io": ""
+  },
+  {
+    "nome": "Backup",
+    "chegada": 2,
+    "duracao": 5,
+    "prioridade": 2,
+    "io": "2:4"
+  },
+  {
+    "nome": "Navegador",
+    "chegada": 4,
+    "duracao": 4,
+    "prioridade": 2,
+    "io": "2:3"
+  }
+]

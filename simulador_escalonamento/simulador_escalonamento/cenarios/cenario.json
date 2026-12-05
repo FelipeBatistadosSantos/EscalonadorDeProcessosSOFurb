@@ -1,0 +1,37 @@
+[
+  {
+    "nome": "P1",
+    "chegada": 0,
+    "duracao": 8,
+    "prioridade": 3,
+    "io": ""
+  },
+  {
+    "nome": "P2",
+    "chegada": 1,
+    "duracao": 4,
+    "prioridade": 1,
+    "io": ""
+  },
+  {
+    "nome": "P3",
+    "chegada": 2,
+    "duracao": 9,
+    "prioridade": 4,
+    "io": ""
+  },
+  {
+    "nome": "P4",
+    "chegada": 3,
+    "duracao": 5,
+    "prioridade": 2,
+    "io": ""
+  },
+  {
+    "nome": "P5",
+    "chegada": 4,
+    "duracao": 2,
+    "prioridade": 5,
+    "io": ""
+  }
+]
