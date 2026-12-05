@@ -2,8 +2,8 @@
 
 ## Sobre o projeto
 
-Alunos: Felipe Batista dos Santos, Maria Luíza Tomio e Maria Luysa de Souza. Quinta-feira, Noturno. 
-Turma: CMP.185.0.3
+**Alunos: Felipe Batista dos Santos, Maria Luíza Tomio e Maria Luysa de Souza. Quinta-feira, Noturno.**
+**Turma: CMP.185.0.3**
 
 O Simulador de Escalonamento de Processos é uma aplicação desenvolvida em Python com o objetivo de demonstrar, de maneira prática e visual, o funcionamento dos algoritmos de escalonamento de processos utilizados em Sistemas Operacionais.
 
